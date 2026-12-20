@@ -1158,7 +1158,7 @@ class DeviceToolbarTests(unittest.TestCase):
             self.manager = ""
             self.calls.append("forget")
 
-    def test_expander_hidden_for_live3_and_force(self):
+    def test_expander_hidden_for_live3_shown_for_force(self):
         app = DummyApp()
         app.model = "live3"
         app.expander_btn = self.FakeButton("pack")
@@ -1166,11 +1166,12 @@ class DeviceToolbarTests(unittest.TestCase):
         self.assertEqual(app.expander_btn.manager, "")
         app.model = "force"
         m.App._sync_expander_button(app)
-        self.assertEqual(app.expander_btn.manager, "")
+        self.assertEqual(app.expander_btn.manager, "pack")
         # back on MPC One: restored right after Full screen
         app.model = "one"
         fs = object()
         app._fullscreen_btn = fs
+        app.expander_btn.manager = ""
         m.App._sync_expander_button(app)
         self.assertEqual(app.expander_btn.manager, "pack")
         self.assertIs(app.expander_btn.calls[-1].get("after"), fs)

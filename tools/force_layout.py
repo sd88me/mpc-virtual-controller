@@ -10,6 +10,7 @@ pitch; the rest are the measured cap rectangles. All numbers below are pixels of
 Usage: force_layout.py [out.json]
 """
 import json
+import os
 import sys
 
 UNIT = 2.0                 # design units = render px / UNIT
@@ -25,6 +26,36 @@ def rect(x0, y0, x1, y1): return [X(x0), Y(y0), S(x1 - x0), S(y1 - y0)]
 
 PAD_X0, PAD_PITCH_X, PAD_W = 284.0, 192.4, 169.0
 PAD_Y0, PAD_PITCH_Y, PAD_H = 1223.0, 105.85, 82.0
+
+
+def wide(square):
+    """The "Expand" arrangement (after sunskiefer's Force Expander): the two upper control blocks stacked
+    at the left, the screen in the middle, the pad section at the right. Caps keep their sizes; whole
+    blocks only move."""
+    lay = json.loads(json.dumps(square))
+    pads, upper_left, upper_right = (1227.0, -317.0), (-14.0, 22.0), (-761.0, 400.0)
+
+    def move(point, delta):
+        point[0], point[1] = round(point[0] + delta[0], 1), round(point[1] + delta[1], 1)
+
+    split_y, split_x = Y(PAD_Y0 - 400), X(900)
+    for b in lay["buttons"]:
+        x, y = b["rect"][:2]
+        move(b["rect"], pads if y >= split_y else upper_left if x < split_x else upper_right)
+    for item in lay["pads"] + lay["oleds"]:
+        move(item["rect"], pads)
+    for k in lay["knobs"]:
+        move(k["center"], pads)
+    move(lay["oled_strip"], pads)
+    move(lay["volume"]["center"], upper_left)
+    lay["dial"]["center"] = [130.0, 470.0]
+    for key in ("rect", "cap"):
+        move(lay["crossfader"][key], (-764.0, 405.0))
+    lay["design"] = [2282.0, 790.0]
+    lay["panel"] = [10.0, 10.0, 2262.0, 770.0]
+    lay["screen"] = [270.0, 95.0, 960.0, 600.0]
+    lay["bezel"] = [266.0, 91.0, 968.0, 608.0]
+    return lay
 
 
 def main():
@@ -135,6 +166,8 @@ def main():
     }
     with open(out, "w", encoding="utf-8") as f:
         json.dump(layout, f, indent=1)
+    with open(os.path.join(os.path.dirname(out) or ".", "layout_wide.json"), "w", encoding="utf-8") as f:
+        json.dump(wide(layout), f, indent=1)
     print("wrote %s: %d buttons, %d pads, %d knobs, design %s" % (out, len(buttons), len(pads), len(knobs),
                                                                  layout["design"]))
 

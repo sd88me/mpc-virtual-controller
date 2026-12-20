@@ -1,0 +1,1649 @@
+{
+ "model": "force",
+ "title": "FORCE",
+ "source": "Akai Force User Guide v3.9, p.356 (raster panel picture ~300 dpi), measured; see tools/force_layout.py. 1 design unit = 2 render px",
+ "design": [
+  2282.0,
+  790.0
+ ],
+ "panel": [
+  10.0,
+  10.0,
+  2262.0,
+  770.0
+ ],
+ "screen": [
+  270.0,
+  95.0,
+  960.0,
+  600.0
+ ],
+ "bezel": [
+  266.0,
+  91.0,
+  968.0,
+  608.0
+ ],
+ "buttons": [
+  {
+   "name": "MENU",
+   "label": "MENU",
+   "sub": null,
+   "rect": [
+    166.0,
+    59.0,
+    63.5,
+    39.5
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "PLAY",
+   "label": "PLAY",
+   "sub": null,
+   "rect": [
+    28.5,
+    138.5,
+    61.5,
+    42.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "STOP",
+   "label": "STOP",
+   "sub": null,
+   "rect": [
+    97.0,
+    138.5,
+    61.5,
+    42.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "REC",
+   "label": "REC",
+   "sub": null,
+   "rect": [
+    166.0,
+    138.5,
+    63.5,
+    42.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "UNDO",
+   "label": "UNDO",
+   "sub": "REDO",
+   "rect": [
+    28.5,
+    188.5,
+    61.5,
+    42.5
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "LOAD",
+   "label": "LOAD",
+   "sub": null,
+   "rect": [
+    97.0,
+    188.5,
+    61.5,
+    42.5
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "SAVE",
+   "label": "SAVE",
+   "sub": null,
+   "rect": [
+    166.0,
+    188.5,
+    63.5,
+    42.5
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "MATRIX",
+   "label": "MATRIX",
+   "sub": null,
+   "rect": [
+    28.5,
+    238.5,
+    61.5,
+    42.5
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "CLIP",
+   "label": "CLIP",
+   "sub": null,
+   "rect": [
+    97.0,
+    238.5,
+    61.5,
+    42.5
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "MIXER",
+   "label": "MIXER",
+   "sub": null,
+   "rect": [
+    166.0,
+    238.5,
+    63.5,
+    42.5
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "NAVIGATE",
+   "label": "NAVIGATE",
+   "sub": null,
+   "rect": [
+    28.5,
+    289.0,
+    61.5,
+    41.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "SHIFT",
+   "label": "SHIFT",
+   "sub": null,
+   "rect": [
+    28.5,
+    339.5,
+    61.5,
+    40.5
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "LEFT",
+   "label": null,
+   "sub": null,
+   "rect": [
+    96.5,
+    290.0,
+    34.5,
+    90.0
+   ],
+   "style": "light",
+   "cap_label": "<"
+  },
+  {
+   "name": "UP",
+   "label": null,
+   "sub": null,
+   "rect": [
+    133.5,
+    290.0,
+    57.0,
+    44.5
+   ],
+   "style": "light",
+   "cap_label": "\u25b2"
+  },
+  {
+   "name": "DOWN",
+   "label": null,
+   "sub": null,
+   "rect": [
+    133.5,
+    335.5,
+    57.0,
+    44.5
+   ],
+   "style": "light",
+   "cap_label": "\u25bc"
+  },
+  {
+   "name": "RIGHT",
+   "label": null,
+   "sub": null,
+   "rect": [
+    193.0,
+    290.0,
+    35.0,
+    90.0
+   ],
+   "style": "light",
+   "cap_label": ">"
+  },
+  {
+   "name": "MINUS",
+   "label": null,
+   "sub": null,
+   "rect": [
+    75.5,
+    567.0,
+    66.0,
+    41.5
+   ],
+   "style": "light",
+   "cap_label": "\u2212"
+  },
+  {
+   "name": "PLUS",
+   "label": null,
+   "sub": null,
+   "rect": [
+    142.5,
+    567.0,
+    66.0,
+    41.5
+   ],
+   "style": "light",
+   "cap_label": "+"
+  },
+  {
+   "name": "ASSIGN-A",
+   "label": "ASSIGN A",
+   "sub": "CLEAR",
+   "rect": [
+    75.5,
+    616.5,
+    65.0,
+    42.5
+   ],
+   "style": "light",
+   "cap_label": null,
+   "sub_pos": "below"
+  },
+  {
+   "name": "ASSIGN-B",
+   "label": "ASSIGN B",
+   "sub": "CLEAR",
+   "rect": [
+    143.5,
+    616.5,
+    65.0,
+    42.5
+   ],
+   "style": "light",
+   "cap_label": null,
+   "sub_pos": "below"
+  },
+  {
+   "name": "KNOBS",
+   "label": "KNOBS",
+   "sub": null,
+   "rect": [
+    1272.5,
+    168.0,
+    73.0,
+    44.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "LAUNCH",
+   "label": "LAUNCH",
+   "sub": "CONFIG",
+   "rect": [
+    1272.5,
+    234.5,
+    73.0,
+    41.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "NOTE",
+   "label": "NOTE",
+   "sub": "CONFIG",
+   "rect": [
+    1272.5,
+    287.4,
+    73.0,
+    41.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "STEP-SEQ",
+   "label": "STEP SEQ",
+   "sub": "CONFIG",
+   "rect": [
+    1272.5,
+    340.4,
+    73.0,
+    41.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "SELECT",
+   "label": "SELECT",
+   "sub": null,
+   "rect": [
+    1272.5,
+    393.0,
+    73.0,
+    24.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "EDIT",
+   "label": "EDIT",
+   "sub": null,
+   "rect": [
+    1272.5,
+    424.0,
+    73.0,
+    24.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "COPY",
+   "label": "COPY",
+   "sub": null,
+   "rect": [
+    1272.5,
+    455.0,
+    73.0,
+    24.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "DELETE",
+   "label": "DELETE",
+   "sub": null,
+   "rect": [
+    1272.5,
+    486.0,
+    73.0,
+    24.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "ARP",
+   "label": "ARP",
+   "sub": "CONFIG",
+   "rect": [
+    1272.5,
+    521.0,
+    73.0,
+    31.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "TAP-TEMPO",
+   "label": "TAP TEMPO",
+   "sub": null,
+   "rect": [
+    1272.5,
+    560.5,
+    73.0,
+    31.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "MUTE",
+   "label": "MUTE",
+   "sub": null,
+   "rect": [
+    1272.5,
+    603.0,
+    73.0,
+    24.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "SOLO",
+   "label": "SOLO",
+   "sub": null,
+   "rect": [
+    1272.5,
+    634.0,
+    73.0,
+    24.5
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "ARM",
+   "label": "REC ARM",
+   "sub": null,
+   "rect": [
+    1272.5,
+    665.5,
+    73.0,
+    24.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "CLIP-STOP",
+   "label": "CLIP STOP",
+   "sub": null,
+   "rect": [
+    1272.5,
+    696.5,
+    73.0,
+    24.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "SCENE1",
+   "label": "LAUNCH",
+   "sub": null,
+   "rect": [
+    2153.0,
+    234.5,
+    74.5,
+    41.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "SCENE2",
+   "label": "LAUNCH",
+   "sub": null,
+   "rect": [
+    2153.0,
+    287.4,
+    74.5,
+    41.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "SCENE3",
+   "label": "LAUNCH",
+   "sub": null,
+   "rect": [
+    2153.0,
+    340.4,
+    74.5,
+    41.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "SCENE4",
+   "label": "LAUNCH",
+   "sub": null,
+   "rect": [
+    2153.0,
+    393.3,
+    74.5,
+    41.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "SCENE5",
+   "label": "LAUNCH",
+   "sub": null,
+   "rect": [
+    2153.0,
+    446.2,
+    74.5,
+    41.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "SCENE6",
+   "label": "LAUNCH",
+   "sub": null,
+   "rect": [
+    2153.0,
+    499.1,
+    74.5,
+    41.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "SCENE7",
+   "label": "LAUNCH",
+   "sub": null,
+   "rect": [
+    2153.0,
+    552.0,
+    74.5,
+    41.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "SCENE8",
+   "label": "LAUNCH",
+   "sub": null,
+   "rect": [
+    2153.0,
+    605.0,
+    74.5,
+    41.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "MASTER",
+   "label": "MASTER",
+   "sub": null,
+   "rect": [
+    2153.0,
+    658.0,
+    74.5,
+    26.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "STOP-ALL",
+   "label": "STOP ALL",
+   "sub": null,
+   "rect": [
+    2153.0,
+    695.0,
+    74.5,
+    26.0
+   ],
+   "style": "light",
+   "cap_label": null
+  },
+  {
+   "name": "TRACK1",
+   "label": "1",
+   "sub": null,
+   "rect": [
+    1370.5,
+    657.0,
+    84.5,
+    26.0
+   ],
+   "style": "light",
+   "cap_label": null,
+   "label_pos": "center"
+  },
+  {
+   "name": "ASSIGN1",
+   "label": null,
+   "sub": "QUANTIZE",
+   "rect": [
+    1374.5,
+    696.0,
+    76.5,
+    25.0
+   ],
+   "style": "dark",
+   "cap_label": "",
+   "sub_pos": "below"
+  },
+  {
+   "name": "TRACK2",
+   "label": "2",
+   "sub": null,
+   "rect": [
+    1466.7,
+    657.0,
+    84.5,
+    26.0
+   ],
+   "style": "light",
+   "cap_label": null,
+   "label_pos": "center"
+  },
+  {
+   "name": "ASSIGN2",
+   "label": null,
+   "sub": "LENGTH",
+   "rect": [
+    1470.7,
+    696.0,
+    76.5,
+    25.0
+   ],
+   "style": "dark",
+   "cap_label": "",
+   "sub_pos": "below"
+  },
+  {
+   "name": "TRACK3",
+   "label": "3",
+   "sub": null,
+   "rect": [
+    1562.9,
+    657.0,
+    84.5,
+    26.0
+   ],
+   "style": "light",
+   "cap_label": null,
+   "label_pos": "center"
+  },
+  {
+   "name": "ASSIGN3",
+   "label": null,
+   "sub": "DOUBLE",
+   "rect": [
+    1566.9,
+    696.0,
+    76.5,
+    25.0
+   ],
+   "style": "dark",
+   "cap_label": "",
+   "sub_pos": "below"
+  },
+  {
+   "name": "TRACK4",
+   "label": "4",
+   "sub": null,
+   "rect": [
+    1659.1,
+    657.0,
+    84.5,
+    26.0
+   ],
+   "style": "light",
+   "cap_label": null,
+   "label_pos": "center"
+  },
+  {
+   "name": "ASSIGN4",
+   "label": null,
+   "sub": "CLEAR AUTOMATION",
+   "rect": [
+    1663.1,
+    696.0,
+    76.5,
+    25.0
+   ],
+   "style": "dark",
+   "cap_label": "",
+   "sub_pos": "below"
+  },
+  {
+   "name": "TRACK5",
+   "label": "5",
+   "sub": null,
+   "rect": [
+    1755.3,
+    657.0,
+    84.5,
+    26.0
+   ],
+   "style": "light",
+   "cap_label": null,
+   "label_pos": "center"
+  },
+  {
+   "name": "ASSIGN5",
+   "label": null,
+   "sub": "METRONOME",
+   "rect": [
+    1759.3,
+    696.0,
+    76.5,
+    25.0
+   ],
+   "style": "dark",
+   "cap_label": "",
+   "sub_pos": "below"
+  },
+  {
+   "name": "TRACK6",
+   "label": "6",
+   "sub": null,
+   "rect": [
+    1851.5,
+    657.0,
+    84.5,
+    26.0
+   ],
+   "style": "light",
+   "cap_label": null,
+   "label_pos": "center"
+  },
+  {
+   "name": "ASSIGN6",
+   "label": null,
+   "sub": "TC",
+   "rect": [
+    1855.5,
+    696.0,
+    76.5,
+    25.0
+   ],
+   "style": "dark",
+   "cap_label": "",
+   "sub_pos": "below"
+  },
+  {
+   "name": "TRACK7",
+   "label": "7",
+   "sub": null,
+   "rect": [
+    1947.7,
+    657.0,
+    84.5,
+    26.0
+   ],
+   "style": "light",
+   "cap_label": null,
+   "label_pos": "center"
+  },
+  {
+   "name": "ASSIGN7",
+   "label": null,
+   "sub": "OCT\u2212",
+   "rect": [
+    1951.7,
+    696.0,
+    76.5,
+    25.0
+   ],
+   "style": "dark",
+   "cap_label": "",
+   "sub_pos": "below"
+  },
+  {
+   "name": "TRACK8",
+   "label": "8",
+   "sub": null,
+   "rect": [
+    2043.9,
+    657.0,
+    84.5,
+    26.0
+   ],
+   "style": "light",
+   "cap_label": null,
+   "label_pos": "center"
+  },
+  {
+   "name": "ASSIGN8",
+   "label": null,
+   "sub": "OCT+",
+   "rect": [
+    2047.9,
+    696.0,
+    76.5,
+    25.0
+   ],
+   "style": "dark",
+   "cap_label": "",
+   "sub_pos": "below"
+  }
+ ],
+ "pads": [
+  {
+   "name": "PAD57",
+   "num": 57,
+   "rect": [
+    1370.5,
+    234.5,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD58",
+   "num": 58,
+   "rect": [
+    1466.7,
+    234.5,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD59",
+   "num": 59,
+   "rect": [
+    1562.9,
+    234.5,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD60",
+   "num": 60,
+   "rect": [
+    1659.1,
+    234.5,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD61",
+   "num": 61,
+   "rect": [
+    1755.3,
+    234.5,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD62",
+   "num": 62,
+   "rect": [
+    1851.5,
+    234.5,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD63",
+   "num": 63,
+   "rect": [
+    1947.7,
+    234.5,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD64",
+   "num": 64,
+   "rect": [
+    2043.9,
+    234.5,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD49",
+   "num": 49,
+   "rect": [
+    1370.5,
+    287.4,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD50",
+   "num": 50,
+   "rect": [
+    1466.7,
+    287.4,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD51",
+   "num": 51,
+   "rect": [
+    1562.9,
+    287.4,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD52",
+   "num": 52,
+   "rect": [
+    1659.1,
+    287.4,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD53",
+   "num": 53,
+   "rect": [
+    1755.3,
+    287.4,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD54",
+   "num": 54,
+   "rect": [
+    1851.5,
+    287.4,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD55",
+   "num": 55,
+   "rect": [
+    1947.7,
+    287.4,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD56",
+   "num": 56,
+   "rect": [
+    2043.9,
+    287.4,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD41",
+   "num": 41,
+   "rect": [
+    1370.5,
+    340.4,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD42",
+   "num": 42,
+   "rect": [
+    1466.7,
+    340.4,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD43",
+   "num": 43,
+   "rect": [
+    1562.9,
+    340.4,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD44",
+   "num": 44,
+   "rect": [
+    1659.1,
+    340.4,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD45",
+   "num": 45,
+   "rect": [
+    1755.3,
+    340.4,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD46",
+   "num": 46,
+   "rect": [
+    1851.5,
+    340.4,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD47",
+   "num": 47,
+   "rect": [
+    1947.7,
+    340.4,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD48",
+   "num": 48,
+   "rect": [
+    2043.9,
+    340.4,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD33",
+   "num": 33,
+   "rect": [
+    1370.5,
+    393.3,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD34",
+   "num": 34,
+   "rect": [
+    1466.7,
+    393.3,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD35",
+   "num": 35,
+   "rect": [
+    1562.9,
+    393.3,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD36",
+   "num": 36,
+   "rect": [
+    1659.1,
+    393.3,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD37",
+   "num": 37,
+   "rect": [
+    1755.3,
+    393.3,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD38",
+   "num": 38,
+   "rect": [
+    1851.5,
+    393.3,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD39",
+   "num": 39,
+   "rect": [
+    1947.7,
+    393.3,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD40",
+   "num": 40,
+   "rect": [
+    2043.9,
+    393.3,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD25",
+   "num": 25,
+   "rect": [
+    1370.5,
+    446.2,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD26",
+   "num": 26,
+   "rect": [
+    1466.7,
+    446.2,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD27",
+   "num": 27,
+   "rect": [
+    1562.9,
+    446.2,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD28",
+   "num": 28,
+   "rect": [
+    1659.1,
+    446.2,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD29",
+   "num": 29,
+   "rect": [
+    1755.3,
+    446.2,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD30",
+   "num": 30,
+   "rect": [
+    1851.5,
+    446.2,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD31",
+   "num": 31,
+   "rect": [
+    1947.7,
+    446.2,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD32",
+   "num": 32,
+   "rect": [
+    2043.9,
+    446.2,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD17",
+   "num": 17,
+   "rect": [
+    1370.5,
+    499.1,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD18",
+   "num": 18,
+   "rect": [
+    1466.7,
+    499.1,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD19",
+   "num": 19,
+   "rect": [
+    1562.9,
+    499.1,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD20",
+   "num": 20,
+   "rect": [
+    1659.1,
+    499.1,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD21",
+   "num": 21,
+   "rect": [
+    1755.3,
+    499.1,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD22",
+   "num": 22,
+   "rect": [
+    1851.5,
+    499.1,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD23",
+   "num": 23,
+   "rect": [
+    1947.7,
+    499.1,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD24",
+   "num": 24,
+   "rect": [
+    2043.9,
+    499.1,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD9",
+   "num": 9,
+   "rect": [
+    1370.5,
+    552.0,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD10",
+   "num": 10,
+   "rect": [
+    1466.7,
+    552.0,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD11",
+   "num": 11,
+   "rect": [
+    1562.9,
+    552.0,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD12",
+   "num": 12,
+   "rect": [
+    1659.1,
+    552.0,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD13",
+   "num": 13,
+   "rect": [
+    1755.3,
+    552.0,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD14",
+   "num": 14,
+   "rect": [
+    1851.5,
+    552.0,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD15",
+   "num": 15,
+   "rect": [
+    1947.7,
+    552.0,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD16",
+   "num": 16,
+   "rect": [
+    2043.9,
+    552.0,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD1",
+   "num": 1,
+   "rect": [
+    1370.5,
+    605.0,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD2",
+   "num": 2,
+   "rect": [
+    1466.7,
+    605.0,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD3",
+   "num": 3,
+   "rect": [
+    1562.9,
+    605.0,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD4",
+   "num": 4,
+   "rect": [
+    1659.1,
+    605.0,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD5",
+   "num": 5,
+   "rect": [
+    1755.3,
+    605.0,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD6",
+   "num": 6,
+   "rect": [
+    1851.5,
+    605.0,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD7",
+   "num": 7,
+   "rect": [
+    1947.7,
+    605.0,
+    84.5,
+    41.0
+   ]
+  },
+  {
+   "name": "PAD8",
+   "num": 8,
+   "rect": [
+    2043.9,
+    605.0,
+    84.5,
+    41.0
+   ]
+  }
+ ],
+ "pad_grid": [
+  8,
+  8
+ ],
+ "knobs": [
+  {
+   "name": "QLINK1-TURN",
+   "touch": "QLINK1",
+   "center": [
+    1412.8,
+    188.0
+   ],
+   "r": 26.0
+  },
+  {
+   "name": "QLINK2-TURN",
+   "touch": "QLINK2",
+   "center": [
+    1508.9,
+    188.0
+   ],
+   "r": 26.0
+  },
+  {
+   "name": "QLINK3-TURN",
+   "touch": "QLINK3",
+   "center": [
+    1605.1,
+    188.0
+   ],
+   "r": 26.0
+  },
+  {
+   "name": "QLINK4-TURN",
+   "touch": "QLINK4",
+   "center": [
+    1701.4,
+    188.0
+   ],
+   "r": 26.0
+  },
+  {
+   "name": "QLINK5-TURN",
+   "touch": "QLINK5",
+   "center": [
+    1797.5,
+    188.0
+   ],
+   "r": 26.0
+  },
+  {
+   "name": "QLINK6-TURN",
+   "touch": "QLINK6",
+   "center": [
+    1893.8,
+    188.0
+   ],
+   "r": 26.0
+  },
+  {
+   "name": "QLINK7-TURN",
+   "touch": "QLINK7",
+   "center": [
+    1990.0,
+    188.0
+   ],
+   "r": 26.0
+  },
+  {
+   "name": "QLINK8-TURN",
+   "touch": "QLINK8",
+   "center": [
+    2086.1,
+    188.0
+   ],
+   "r": 26.0
+  }
+ ],
+ "oleds": [
+  {
+   "rect": [
+    1366.8,
+    94.5,
+    92.0,
+    23.0
+   ]
+  },
+  {
+   "rect": [
+    1462.9,
+    94.5,
+    92.0,
+    23.0
+   ]
+  },
+  {
+   "rect": [
+    1559.1,
+    94.5,
+    92.0,
+    23.0
+   ]
+  },
+  {
+   "rect": [
+    1655.4,
+    94.5,
+    92.0,
+    23.0
+   ]
+  },
+  {
+   "rect": [
+    1751.5,
+    94.5,
+    92.0,
+    23.0
+   ]
+  },
+  {
+   "rect": [
+    1847.8,
+    94.5,
+    92.0,
+    23.0
+   ]
+  },
+  {
+   "rect": [
+    1944.0,
+    94.5,
+    92.0,
+    23.0
+   ]
+  },
+  {
+   "rect": [
+    2040.1,
+    94.5,
+    92.0,
+    23.0
+   ]
+  }
+ ],
+ "oled_strip": [
+  1346.5,
+  72.0,
+  806.0,
+  68.5
+ ],
+ "dial": {
+  "name": "WHEEL",
+  "center": [
+   130.0,
+   470.0
+  ],
+  "r": 58.5
+ },
+ "volume": {
+  "center": [
+   57.0,
+   77.0
+  ],
+  "r": 29.0
+ },
+ "crossfader": {
+  "name": "CROSSFADER",
+  "rect": [
+   55.0,
+   735.0,
+   169.5,
+   10.0
+  ],
+  "cap": [
+   58.0,
+   710.0,
+   29.5,
+   58.5
+  ]
+ }
+}

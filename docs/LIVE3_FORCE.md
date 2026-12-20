@@ -26,8 +26,10 @@ the link dot follows real reachability: a failed request turns it red, and a bac
 every couple of seconds turns it green again when the add-in answers (an HTTP error from an older
 add-in without `/info` still counts as answering).
 
-Both panels have a single layout: the toolbar `Expand` button (MPC One's wide layout)
-is hidden for Live III and Force, and a saved `layout: wide` is ignored for them.
+The Force has a second, wide layout on the toolbar `Expand` button (`devices/force/layout_wide.json`,
+written by `tools/force_layout.py`): controls at the left, the screen in the middle, pads at the right,
+following the arrangement of sunskiefer's Force Expander. The Live III has a single layout: `Expand` is
+hidden and a saved `layout: wide` is ignored.
 They also work with `--screen akai` (see `docs/REMOTE_SCREEN.md`); lights, displays
 and the crossfader still come from the add-in routes above.
 

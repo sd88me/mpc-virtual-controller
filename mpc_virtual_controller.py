@@ -264,10 +264,18 @@ def _work_area(root=None):
     return 0, 0, 1920, 1080
 
 
-def _main_window_geometry(root, wide=False):
+def _has_wide_layout(model):
+    """The MPC One has a built-in wide layout; other models need devices/<model>/layout_wide.json."""
+    return model == "one" or os.path.isfile(os.path.join(DEVICES_DIR, model, "layout_wide.json"))
+
+
+def _main_window_geometry(root, wide=False, aspect=None):
     """Client size and position centred in the work area, leaving room for the frame/title bar."""
     wl, wt, ww, wh = _work_area(root)
-    if wide:
+    if wide and aspect:                  # a very wide panel: fit the height to it (toolbar + status bar)
+        w = min(1900, max(760, ww - 40))
+        h = min(wh - 90, max(560, int(w / aspect) + 110))
+    elif wide:
         w, h = min(1900, max(760, ww - 40)), min(920, max(640, wh - 90))
     else:
         w, h = min(1120, max(760, ww - 40)), min(1040, max(680, wh - 70))
@@ -2973,9 +2981,9 @@ class App:
         _cfg = load_config()
         self.skin_key = _cfg.get("skin") if _cfg.get("skin") in SKINS else "red"
         self.skin = SKINS[self.skin_key]
-        # The wide ("Expand") layout is the MPC One panel only; Live III/Force have one panel size.
+        # The wide ("Expand") layout: MPC One and Force; the Live III has one panel size.
         self.layout_mode = (_cfg.get("layout") if _cfg.get("layout") in ("square", "wide") else "square") \
-            if getattr(self, "model", "one") == "one" else "square"
+            if _has_wide_layout(getattr(self, "model", "one")) else "square"
         self.trail_enabled = bool(_cfg.get("trail", False))
         self.trail_screen = bool(_cfg.get("trail_screen", True))
         self.trail_controls = bool(_cfg.get("trail_controls", True))
@@ -3048,7 +3056,8 @@ class App:
         except Exception:
             pass
         root.configure(bg=BG)
-        root.geometry(_main_window_geometry(root, getattr(self, "layout_mode", "square") == "wide"))
+        wide = getattr(self, "layout_mode", "square") == "wide"
+        root.geometry(_main_window_geometry(root, wide, self._wide_aspect() if wide else None))
         root.minsize(760, 720)
         root.resizable(True, True)
         root.protocol("WM_DELETE_WINDOW", self.on_close)
@@ -3119,6 +3128,15 @@ class App:
                             self.led_names[note] = name
         except Exception:
             pass
+
+    def _wide_aspect(self):
+        """Width/height of a Live III / Force wide panel, or None (MPC One sizes its own window)."""
+        model = getattr(self, "model", "one")
+        if model == "one":
+            return None
+        with open(os.path.join(DEVICES_DIR, model, "layout_wide.json"), encoding="utf-8") as f:
+            w, h = json.load(f)["design"]
+        return w / h
 
     def _build_model(self):
         self.button_defs = []
@@ -3239,7 +3257,8 @@ class App:
 
     def _build_model_device(self, add_btn):
         """Live III / Force: geometry from devices/<model>/layout.json (see tools/ and docs/LIVE3_FORCE.md)."""
-        with open(os.path.join(DEVICES_DIR, self.model, "layout.json"), encoding="utf-8") as f:
+        name = "layout_wide.json" if self.layout_mode == "wide" else "layout.json"
+        with open(os.path.join(DEVICES_DIR, self.model, name), encoding="utf-8") as f:
             lay = json.load(f)
         self.device_layout = lay
         self.design_w, self.design_h = int(round(lay["design"][0])), int(round(lay["design"][1]))
@@ -3596,7 +3615,7 @@ class App:
         btn = getattr(self, "expander_btn", None)
         if btn is None:
             return
-        want = getattr(self, "model", "one") == "one"
+        want = _has_wide_layout(getattr(self, "model", "one"))
         try:
             managed = bool(btn.winfo_manager())
             if want and not managed:
@@ -3629,9 +3648,9 @@ class App:
         try:
             managed = bool(btn.winfo_manager())
             if want and not managed:
-                # Expand/Contract is MPC One only; Live III/Force have one panel size.
+                # Expand/Contract is hidden for models with one panel size (Live III).
                 anchor = None
-                if getattr(self, "model", "one") == "one":
+                if _has_wide_layout(getattr(self, "model", "one")):
                     exp = getattr(self, "expander_btn", None)
                     if exp is not None:
                         try:
@@ -6723,8 +6742,8 @@ class App:
                     bg=BG, width=110, height=32).pack()
 
     def toggle_expander(self):
-        if getattr(self, "model", "one") != "one":
-            self.set_status("Expand/Contract is for the MPC One panel only")
+        if not _has_wide_layout(getattr(self, "model", "one")):
+            self.set_status("Expand/Contract is for the MPC One and Force panels")
             return
         self.set_layout("square" if self.layout_mode == "wide" else "wide")
 
@@ -6737,12 +6756,18 @@ class App:
         save_config(cfg)
         pad_colors = dict(self.pad_colors)
         button_leds = dict(self.button_leds)
+        # Live III / Force: keep the mirrored lights and knob positions across the rebuild
+        kept = {k: getattr(self, k) for k in ("pad_zones", "seq_colours", "dev_button_leds", "qlink_dot_values",
+                                              "strip_light_values", "_knob_angles") if hasattr(self, k)}
         self._build_model()
+        if getattr(self, "device_layout", None):
+            self.__dict__.update(kept)
         self.pad_colors = pad_colors
         self.button_leds = button_leds
         if HAVE_PIL:
             self._panel_base_img = self._render_panel_base()
-        self.root.geometry(_main_window_geometry(self.root, mode == "wide"))
+        self.root.geometry(_main_window_geometry(self.root, mode == "wide",
+                                                 self._wide_aspect() if mode == "wide" else None))
         try:
             self.root.update_idletasks()
             self._pending_canvas_size = (max(1, self.canvas.winfo_width()), max(1, self.canvas.winfo_height()))

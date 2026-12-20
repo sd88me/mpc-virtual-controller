@@ -87,6 +87,21 @@ class DeviceModelTests(unittest.TestCase):
         x, y, w, h = f.button_rects["PAD64"]
         self.assertLess(y, f.button_rects["PAD1"][1])        # pad 64 is in the top row
 
+    def test_force_wide_layout(self):
+        square, wide = build("force"), object.__new__(m.App)
+        wide.__dict__.update(square.__dict__)
+        wide.layout_mode = "wide"
+        wide._build_model()
+        self.assertEqual(sorted(wide.button_rects), sorted(square.button_rects))
+        rects = list(wide.button_rects.values()) + [wide.screen_rect]
+        for i, (x, y, w, h) in enumerate(rects):
+            self.assertTrue(x >= 0 and y >= 0 and x + w <= wide.design_w and y + h <= wide.design_h)
+            for X, Y, W, H in rects[i + 1:]:
+                self.assertFalse(x < X + W and X < x + w and y < Y + H and Y < y + h, (x, y, X, Y))
+        self.assertAlmostEqual(wide.screen_rect[2] / wide.screen_rect[3], 1.6)
+        self.assertTrue(m._has_wide_layout("force"))
+        self.assertFalse(m._has_wide_layout("live3"))
+
     def test_physical_input_mapping(self):
         app = object.__new__(m.App)
         app.model = "live3"
