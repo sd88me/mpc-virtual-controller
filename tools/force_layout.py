@@ -30,8 +30,8 @@ PAD_Y0, PAD_PITCH_Y, PAD_H = 1223.0, 105.85, 82.0
 
 def wide(square):
     """The "Expand" arrangement (after sunskiefer's Force Expander): the two upper control blocks stacked
-    at the left, the screen in the middle, the pad section at the right. Caps keep their sizes; whole
-    blocks only move."""
+    at the left, the screen in the middle with the Q-Links and their displays under it, the pad section at
+    the right. Caps keep their sizes."""
     lay = json.loads(json.dumps(square))
     pads, upper_left, upper_right = (1227.0, -317.0), (-14.0, 22.0), (-761.0, 400.0)
 
@@ -53,8 +53,24 @@ def wide(square):
         move(lay["crossfader"][key], (-764.0, 405.0))
     lay["design"] = [2282.0, 790.0]
     lay["panel"] = [10.0, 10.0, 2262.0, 770.0]
-    lay["screen"] = [270.0, 95.0, 960.0, 600.0]
-    lay["bezel"] = [266.0, 91.0, 968.0, 608.0]
+    lay["screen"] = [270.0, 20.0, 960.0, 600.0]
+    lay["bezel"] = [266.0, 16.0, 968.0, 608.0]
+
+    # Q-Links and their displays go under the screen; what stays on the right is centred vertically
+    knob_y, knob_pitch, mid = 745.0, 104.0, 750.0
+    for b in lay["buttons"]:
+        r = b["rect"]
+        if b["name"] == "KNOBS":
+            r[0], r[1] = 270.0, round(knob_y - r[3] / 2, 1)
+        elif r[0] > 1240:
+            r[1] = round(r[1] - 95, 1)
+    for p in lay["pads"]:
+        p["rect"][1] = round(p["rect"][1] - 95, 1)
+    for i, (k, o) in enumerate(zip(lay["knobs"], lay["oleds"])):
+        cx = mid + (i - 3.5) * knob_pitch
+        k["center"] = [cx, knob_y]
+        o["rect"] = [cx - 46.0, 657.5, 92.0, 23.0]
+    lay["oled_strip"] = [326.0, 635.0, 848.0, 68.5]
     return lay
 
 

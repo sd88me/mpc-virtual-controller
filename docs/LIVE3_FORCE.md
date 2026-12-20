@@ -27,7 +27,7 @@ every couple of seconds turns it green again when the add-in answers (an HTTP er
 add-in without `/info` still counts as answering).
 
 The Force has a second, wide layout on the toolbar `Expand` button (`devices/force/layout_wide.json`,
-written by `tools/force_layout.py`): controls at the left, the screen in the middle, pads at the right,
+written by `tools/force_layout.py`): controls at the left, the screen in the middle with the Q-Links under it, pads at the right,
 following the arrangement of sunskiefer's Force Expander. The Live III has a single layout: `Expand` is
 hidden and a saved `layout: wide` is ignored.
 They also work with `--screen akai` (see `docs/REMOTE_SCREEN.md`); lights, displays
